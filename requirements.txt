@@ -1,0 +1,12 @@
+Django>=4.2
+gunicorn>=22.0
+whitenoise>=6.6
+https://github.com/bzaiser/django-design-studio/archive/refs/heads/main.zip
+https://github.com/bzaiser/domain-django-kit/archive/refs/heads/main.zip
+https://github.com/bzaiser/auth-django-kit/archive/refs/heads/main.zip
+https://github.com/bzaiser/notify-django-kit/archive/refs/heads/main.zip
+https://github.com/bzaiser/cal-django-kit/archive/refs/heads/main.zip
+https://github.com/bzaiser/list-django-kit/archive/refs/heads/main.zip
+https://github.com/bzaiser/site-django-kit/archive/refs/heads/main.zip
+https://github.com/bzaiser/seed-django-kit/archive/refs/heads/main.zip
+https://github.com/bzaiser/ops-django-kit/archive/refs/heads/main.zip

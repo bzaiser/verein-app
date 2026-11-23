@@ -1,0 +1,42 @@
+{% extends "design_studio/layouts/dashboard.html" %}
+{% load i18n %}
+
+{% block page_title %}{% trans "Vereinsverwaltung" %}{% endblock %}
+{% block page_subtitle %}{{ site_config.site_name }}{% endblock %}
+
+{% block kpi_cards %}
+    {% include "design_studio/components/kpi_card.html" with title="Veröffentlichte Seiten" value=public_pages_count icon="bi-globe2" size="sm" state=1 %}
+    {% include "design_studio/components/kpi_card.html" with title="News-Beiträge" value=news_count icon="bi-newspaper" size="sm" state=2 %}
+    {% include "design_studio/components/kpi_card.html" with title="Öffentliche Termine" value=upcoming_events_count icon="bi-calendar-event" size="sm" state=3 %}
+    {% include "design_studio/components/kpi_card.html" with title="Offene Anfragen" value=inbox_count icon="bi-envelope" size="sm" state=4 %}
+{% endblock %}
+
+{% block dashboard_main %}
+<div class="row g-3 mt-1">
+    <div class="col-md-6">
+        <div class="card h-100">
+            <div class="card-body">
+                <h5 class="card-title"><i class="bi bi-globe2 me-2"></i>Öffentliche Vereinsseite</h5>
+                <p class="text-muted small">Seitenstruktur, feste Inhaltsblöcke, Impressum und Datenschutz verwalten.</p>
+                <div class="d-flex gap-2 flex-wrap">
+                    <a href="{% url 'site_kit:manage' %}" class="btn btn-primary btn-sm">Webseite verwalten</a>
+                    <a href="{% url 'site_kit:home' %}" class="btn btn-outline-secondary btn-sm">Zur öffentlichen Seite</a>
+                </div>
+            </div>
+        </div>
+    </div>
+    <div class="col-md-6">
+        <div class="card h-100">
+            <div class="card-body">
+                <h5 class="card-title"><i class="bi bi-list-check me-2"></i>Inhalte &amp; Listen</h5>
+                <p class="text-muted small">{{ collections_count }} aktive Listen, {{ public_persons_count }} öffentliche Ansprechpartner, {{ public_docs_count }} öffentliche Dokumente.</p>
+                <div class="d-flex gap-2 flex-wrap">
+                    <a href="{% url 'list_kit:collection_list' %}" class="btn btn-primary btn-sm">Listen &amp; News</a>
+                    <a href="{% url 'list_kit:builder_list' %}" class="btn btn-outline-secondary btn-sm">Listen-Builder</a>
+                    <a href="{% url 'cal_kit:calendar' %}" class="btn btn-outline-secondary btn-sm">Termine</a>
+                </div>
+            </div>
+        </div>
+    </div>
+</div>
+{% endblock %}
