@@ -106,7 +106,7 @@ DESIGN_STUDIO_MENU_ITEMS = [
     {"id": "public_site", "url_name": "site_kit:home", "match_urls": [], "default_label": "Öffentliche Seite", "icon": "bi-box-arrow-up-right", "zone": "utility", "display": "icon_only", "visible": True, "order": 1},
     {"id": "notifications", "url_name": "notify_kit:inbox", "match_urls": ["inbox"], "default_label": "Meldungen", "icon": "bi-bell", "zone": "utility", "display": "icon_only", "visible": True, "order": 2},
     {"id": "profile", "url_name": "auth_kit:profile", "match_urls": ["profile"], "default_label": "Einstellungen", "icon": "bi-gear", "zone": "utility", "display": "icon_only", "visible": True, "order": 3, "locked": True},
-    {"id": "django_admin", "url_name": "admin:index", "url": "/admin/", "match_urls": [], "default_label": "Django Admin", "icon": "bi-shield-lock", "zone": "utility", "display": "icon_only", "visible": True, "order": 4, "staff_only": True},
+    {"id": "django_admin", "url_name": "admin:index", "match_urls": [], "default_label": "Django Admin", "icon": "bi-shield-lock", "zone": "utility", "display": "icon_only", "visible": True, "order": 4, "staff_only": True},
     {"id": "night_mode", "url_name": "design_studio:toggle_night", "match_urls": [], "default_label": "Tag / Nacht", "icon": "bi-moon-stars", "zone": "utility", "display": "icon_only", "visible": True, "order": 5},
 ]
 
@@ -124,3 +124,6 @@ SECURE_REFERRER_POLICY = "strict-origin-when-cross-origin"
 X_FRAME_OPTIONS = "SAMEORIGIN"
 DATA_UPLOAD_MAX_MEMORY_SIZE = int(os.environ.get("DJANGO_MAX_UPLOAD_MB", "10")) * 1024 * 1024
 FILE_UPLOAD_MAX_MEMORY_SIZE = int(os.environ.get("DJANGO_MAX_FILE_MEM_MB", "5")) * 1024 * 1024
+
+_raw_admin_url = os.environ.get("DJANGO_ADMIN_URL", "admin/").strip().strip("/")
+ADMIN_URL = f"{_raw_admin_url}/" if _raw_admin_url else "admin/"

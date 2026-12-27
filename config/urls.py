@@ -5,7 +5,7 @@ from django.urls import include, path
 from apps.core.views import dashboard_view
 
 urlpatterns = [
-    path("admin/", admin.site.urls),
+    path(getattr(settings, "ADMIN_URL", "admin/"), admin.site.urls),
     path("design-studio/", include("design_studio.urls")),
     path("ops/", include("ops_kit.urls")),
     path("app/", dashboard_view, name="home"),
